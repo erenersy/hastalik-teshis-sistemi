@@ -1,0 +1,40 @@
+# Yerel ortam ayarları ve gizli bilgiler
+.env
+.env.*
+!.env.example
+
+# JavaScript / React
+node_modules/
+dist/
+build/
+.vite/
+coverage/
+*.log
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Yerel veritabanları ve yedekler
+*.db
+*.sqlite
+*.sqlite3
+*.dump
+*.backup
+backups/
+pgdata/
+
+# Editör ve işletim sistemi dosyaları
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+Desktop.ini
+~$*
