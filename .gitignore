@@ -38,3 +38,7 @@ pgdata/
 Thumbs.db
 Desktop.ini
 ~$*
+
+# Tarayıcı test çıktıları
+test-results/
+playwright-report/
