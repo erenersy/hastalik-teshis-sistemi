@@ -1,0 +1,17 @@
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: hastalik_teshis
+      POSTGRES_USER: klinik
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Kok .env dosyasinda POSTGRES_PASSWORD belirleyin}
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U klinik -d hastalik_teshis"]
+      interval: 5s
+      retries: 10
+volumes:
+  postgres_data:
