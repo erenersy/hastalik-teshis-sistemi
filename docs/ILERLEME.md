@@ -1,39 +1,55 @@
-# Geliştirme ilerlemesi — 26 Kasım 2026
+# Geliştirme İlerlemesi
 
-## Tamamlanan ilk aşama
+Son güncelleme: 29 Kasım 2026
 
-FG-01–FG-05: doktor hesabı oluşturma, giriş/çıkış, hasta oluşturma, arama/listeleme, düzenleme ve koşullu silme. React ekranları gerçek FastAPI servisine, servis PostgreSQL'e bağlıdır. Sahte API veya localStorage hasta deposu kullanılmaz.
+## Tamamlanan işler
 
-Klasörler frontend/backend olarak ayrıldı. SQLAlchemy modelleri ve Alembic `0001` migration dosyası kullanıcı, oturum, hasta ve temel muayene ilişkisini kurar. Muayeneyi açan uç nokta sonraki aşamada eklenecek; henüz arayüzden muayene oluşturulamaz.
+- Doktor hesabı oluşturma, giriş ve çıkış
+- Hasta ekleme, arama, listeleme ve düzenleme
+- Muayene geçmişi olmayan hastaları onayla silme
+- Hastaya yeni muayene açma
+- Muayene tarihi, başvuru şikâyeti ve doktor notunu kaydetme
+- Hastanın muayene geçmişini listeleme
+- Muayene detayını görüntüleme
 
-## Gerçekleştirilen kontroller
+FG-01–FG-07 kapsamındaki işlevler uygulamaya eklendi.
 
-| Kontrol | Sonuç | Sınır |
-| --- | --- | --- |
-| Pytest: 15 test | Geçti | Gerçek PostgreSQL 16.2 üzerinde, ayrı test veritabanı |
-| Alembic upgrade + şema/model karşılaştırması | Geçti | İlk migration uygulandı; `alembic check` fark bulmadı |
-| Ruff biçim ve kod kontrolü | Geçti | Backend Python dosyaları |
-| Frontend üretim derlemesi | Geçti | Vite ile build; canlıya alma değildir |
-| Tarayıcı uçtan uca akışı | Geçti | Chromium headless; giriş → oluştur → yenile → düzenle → ara → silmeyi iptal et → onayla sil → çıkış → erişimi tekrar dene |
-| Üç ekran boyutu + ayrılma uyarısı | Geçti | 1366×768, 768×1024, 390×844; yatay sayfa taşması yok; uzun tablo kendi içinde kayar |
-| Windows 11 / gerçek Chrome ve Edge | Bekliyor | Chrome ve Edge ile kabul testleri yapılacak |
-| 100 hasta / 500 muayene performansı | Bekliyor | Muayene ve değerlendirme modülleri tamamlanınca ölçülecek |
-| PostgreSQL yedek/geri yükleme | Bekliyor | FOG-08 için sonraki aşamada uygulanacak |
+Frontend React ile, backend Python ve FastAPI ile geliştirildi. Veriler PostgreSQL'de saklanıyor. Veritabanı değişiklikleri Alembic ile uygulanıyor.
 
-API testleri: oturumsuz erişim; yanlış parola; izinli kaynak; HttpOnly çerez ve sunucuda token özeti; çıkıştan sonra eski çerezin reddi; CSRF; süresi geçmiş oturum; hasta ekleme/güncelleme/kalıcılık; T.C. çakışması ve geri alma; boş ad; geçersiz T.C.; gelecekte doğum tarihi; isteğe bağlı T.C.; Türkçe arama; 20'li sayfalama; düz karakter araması; silme onayı; muayeneli hastayı koruma; arama gövdesi ve cache başlıkları; bulunamayan hasta.
+## Son kontroller
 
-Ekran görüntüleri görsel kontrol için incelendi. Bunlar kurgusal dört hasta ve demo doktor içeriyordu; gerçek hasta verisi kullanılmadı. Test görüntüleri Git'e dahil edilmedi.
+29 Kasım tarihinde yerel uygulamada yapılan denemeler:
 
-## Commit düzeni
+| Kontrol | Sonuç |
+| --- | --- |
+| Yeni muayene oluşturma ve detayını açma | Başarılı |
+| Sayfa yenilendiğinde muayene bilgilerinin korunması | Başarılı |
+| Aynı hastaya iki ayrı muayene ekleme | Başarılı |
+| İkinci muayene açıldığında ilk kaydın değişmemesi | Başarılı |
+| Muayene geçmişini listeleme | Başarılı |
+| Muayenesi bulunan hastanın silinememesi | Başarılı |
+| Frontend derlemesi: npm run build | Başarılı |
 
-1. `docs: gereksinimlere bağlı geliştirme planı eklendi`
-2. `feat: PostgreSQL ile oturum ve hasta API işlemleri eklendi`
-3. `feat: React giriş ve hasta yönetimi ekranları eklendi`
-4. `docs: Windows kurulumu API ve aşama kontrolleri belgelendi`
+## İlk aşamadaki otomatik kontroller
 
+26 Kasım tarihinde ayrı PostgreSQL 16.2 test veritabanında 15 backend testi başarılı oldu. İlk aşamanın Alembic şema karşılaştırması, Ruff kontrolü ve frontend derlemesi de başarılıydı.
 
-## Sıradaki çalışma
+Hasta yönetimi akışları Chromium üzerinden denendi. İlk ekranlar 1366×768, 768×1024 ve 390×844 boyutlarında kontrol edildi.
 
-Önce Windows bilgisayarda bu aşamayı çalıştırıp veritabanı, doktor girişi ve hasta kaydını doğrulamak. Ardından FG-06–FG-07: seçilen hastaya yeni muayene açmak, geçmişi listelemek ve hasta–muayene ilişkisinin yanlış URL ile değiştirilememesini sağlamak. Sonra semptom, uzman sistem, ayrı doktor teşhisi ve tedavi/ilaç aşamaları gelir.
+Bu sonuçlar ilk aşamaya aittir. Son muayene değişikliklerinden sonra backend otomatik testleri yeniden çalıştırılmadı.
 
-Hasta silme dışındaki klinik modüller için henüz başarı iddia edilmez. Bu belge her aşama sonunda güncellenecektir.
+## Kalan işler
+
+- Semptomları var, yok veya bilinmiyor olarak kaydetme
+- Kural tabanlı uzman sistem ile değerlendirme
+- Doktor teşhisini sistem değerlendirmesinden ayrı kaydetme
+- Tedavi ve ilaç bilgilerini kaydetme
+- Muayene API'leri için ek otomatik testler
+- Hatalı hasta ve muayene adresleriyle erişim kontrolleri
+- Chrome ve Edge üzerinde kapsamlı kullanım testleri
+- 100 hasta ve 500 muayene ile performans ölçümü
+- PostgreSQL yedekleme ve geri yükleme denemesi
+
+## Sürümleme
+
+Tamamlanan değişiklikler Git ile kaydedilip GitHub'a gönderiliyor. Ana sürüm main dalında, geliştirme çalışmaları gelistirme/ilk-asama dalında tutuluyor.
