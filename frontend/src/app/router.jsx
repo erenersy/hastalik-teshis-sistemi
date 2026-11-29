@@ -5,6 +5,8 @@ import { AppLayout } from "../components/layout/AppLayout";
 import { PatientListPage } from "../features/patients/PatientListPage";
 import { PatientFormPage } from "../features/patients/PatientFormPage";
 import { PatientDetailPage } from "../features/patients/PatientDetailPage";
+import { ExaminationFormPage } from "../features/examinations/ExaminationFormPage";
+import { ExaminationDetailPage } from "../features/examinations/ExaminationDetailPage";
 
 function Root() {
   return (
@@ -52,6 +54,14 @@ export const router = createBrowserRouter([
           { path: "/hastalar/yeni", element: <PatientFormPage /> },
           { path: "/hastalar/:hastaId", element: <PatientDetailPage /> },
           { path: "/hastalar/:hastaId/duzenle", element: <PatientFormPage /> },
+          {
+  path: "/hastalar/:hastaId/muayeneler/yeni",
+  element: <ExaminationFormPage />,
+},
+{
+  path: "/hastalar/:hastaId/muayeneler/:muayeneId",
+  element: <ExaminationDetailPage />,
+},
         ],
       },
       { path: "/", element: <Navigate to="/hastalar" replace /> },

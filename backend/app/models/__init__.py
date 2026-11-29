@@ -40,12 +40,19 @@ class Patient(Base):
 
 
 class Examination(Base):
-    """Muayene modülünün ilk ilişkisi; sonraki migration'larda genişletilecektir."""
-
     __tablename__ = "examinations"
-    id: Mapped[int] = mapped_column(Integer, Identity(), primary_key=True)
-    patient_id: Mapped[int] = mapped_column(
-        ForeignKey("patients.id", ondelete="RESTRICT"), index=True
+
+    id: Mapped[int] = mapped_column(
+        Integer,
+        Identity(),
+        primary_key=True,
     )
-    examined_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    patient_id: Mapped[int] = mapped_column(
+        ForeignKey("patients.id", ondelete="RESTRICT"),
+        index=True,
+    )
+    examined_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True),
+    )
     complaint: Mapped[str | None] = mapped_column(Text)
+    notes: Mapped[str | None] = mapped_column(Text)
