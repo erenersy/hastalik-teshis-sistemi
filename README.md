@@ -1,6 +1,6 @@
 # Hastalık Teşhis Sistemi
 
-İnternet Programlama · Eren Ersoy · 2023123050 · Grup 999
+İnternet Programlama · Eren Ersoy · 2023123050 
 
 ## Mevcut aşama
 
