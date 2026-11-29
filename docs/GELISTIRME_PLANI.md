@@ -1,89 +1,145 @@
-# Hastalık Teşhis Sistemi — geliştirme planı
+# Geliştirme Planı
 
-Hazırlayan: Eren Ersoy · 2023123050 · Grup 999
+Hazırlayan: Eren Ersoy — 2023123050
 
-## Esas alınan kapsam
+## Projenin kapsamı
 
-Gereksinim Analizi (22.10.2026), Frontend / Client-Side Geliştirme (02.11.2026) ve Kullanıcı Arayüzü ve Kullanılabilirlik (05.11.2026) belgeleri esas alınır. İlk sürüm Windows 11 üzerinde yerel çalışır. Yalnız doktor hesabı bulunur ve hesap kurulum komutuyla açılır. İlk veri girişi kurgusal kayıtlarla yapılır.
+Hastalık Teşhis Sistemi, doktorun hasta ve muayene kayıtlarını yönetmesi için geliştiriliyor. Her hasta başvurusu ayrı bir muayene olarak tutulacak.
 
-## Teknoloji kararları
+Semptomlara göre kural tabanlı değerlendirme yapılacak. Sistem değerlendirmesi ile doktorun yazdığı teşhis ayrı saklanacak. Tedavi ve ilaç bilgileri ilgili muayeneye bağlanacak.
 
-| Alan | Seçim | Görevi |
+İlk sürüm Windows 11 üzerinde yerel çalışacak. Yalnız doktor hesabı bulunacak. Hesaplar kurulum komutuyla oluşturulacak.
+
+## Teknolojiler
+
+| Bölüm | Kullanılan teknolojiler |
+| --- | --- |
+| Frontend | React, JavaScript, Vite, React Router, CSS |
+| Backend | Python, FastAPI, Pydantic |
+| Veritabanı | PostgreSQL, SQLAlchemy, Alembic |
+| Kontroller | Pytest, Playwright, frontend derlemesi |
+| Sürümleme | Git ve GitHub |
+
+Arayüz, veritabanına doğrudan bağlanmaz. İstekler React üzerinden FastAPI'ye gönderilir; veritabanı işlemlerini backend yapar.
+
+## Mevcut klasörler
+
+- `frontend/src/app`: Sayfa yönlendirmeleri
+- `frontend/src/components`: Ortak arayüz bileşenleri
+- `frontend/src/features`: Giriş, hasta ve muayene ekranları
+- `frontend/src/services`: API bağlantıları
+- `frontend/src/hooks`: Ortak React hook dosyaları
+- `frontend/src/utils`: Yardımcı fonksiyonlar
+- `frontend/src/styles`: Görünüm dosyaları
+- `backend/app/api`: API adresleri
+- `backend/app/core`: Ayarlar, oturum ve veritabanı bağlantısı
+- `backend/app/models`: Veritabanı modelleri
+- `backend/app/schemas`: İstek ve yanıt alanları
+- `backend/app/services`: Kayıt ve sorgulama işlemleri
+- `backend/alembic`: Veritabanı güncellemeleri
+- `backend/tests`: Backend testleri
+- `frontend/tests`: Tarayıcı testleri
+- `docs`: Proje belgeleri
+
+Uzman sistem geliştirildiğinde `backend/app/expert_system` klasörü eklenecek. Semptom, değerlendirme ve tedavi ekranları ilgili frontend bölümlerinde hazırlanacak.
+
+## Geliştirme aşamaları
+
+| Aşama | İş | Durum |
 | --- | --- | --- |
-| Frontend | React, JavaScript, Vite, React Router | Türkçe ekranlar ve yönlendirme |
-| Görünüm | CSS, yerel Inter yazı tipi | Açık zemin, mavi işlemler, responsive düzen |
-| İstemci durumu | AuthContext, bileşen state'i, ortak fetch istemcisi | Oturum ve geçici form verisi |
-| Backend | Python 3.12+, FastAPI, Pydantic | JSON API, sunucu doğrulaması |
-| Kalıcı kayıt | PostgreSQL, SQLAlchemy, Alembic | İlişkiler, sorgular ve sürümlü şema değişiklikleri |
-| Oturum | Sunucuda saklanan oturum + HttpOnly çerez | Süreli oturum, çıkışta iptal |
-| İstek koruması | Oturuma bağlı CSRF anahtarı + Origin kontrolü | Veri değiştiren istekleri doğrulama |
-| Parola | Argon2id | Açık parola saklamama |
-| Kontrol | Pytest, gerçek PostgreSQL, Playwright | API kuralları ve temel ekran akışları |
-| Sürümleme | Git ve GitHub | Çalışan aşamalar sonunda anlamlı commit |
+| 1 | Veritabanı bağlantısı, doktor hesabı ve oturum | Eklendi |
+| 2 | Hasta ekleme, arama, listeleme, düzenleme ve silme | Eklendi |
+| 3 | Muayene oluşturma, geçmiş ve detay ekranları | Eklendi; ek otomatik testler yapılacak |
+| 4 | Semptom seçimi ve kayıt işlemleri | Planlandı |
+| 5 | Kural tabanlı uzman sistem | Planlandı |
+| 6 | Doktor teşhisi, tedavi ve ilaç kayıtları | Planlandı |
+| 7 | Tam uygulama testleri ve düzeltmeler | Geliştirme boyunca sürdürülecek |
+| 8 | Yedekleme, geri yükleme ve teslim hazırlığı | Planlandı |
 
-Veritabanı kendimize ait PostgreSQL'dir; Supabase veya başka bir veritabanı servisi kullanılmaz. Docker Compose yalnız PostgreSQL'i yerelde kolay başlatmak için seçenek olarak sunulur. PostgreSQL doğrudan Windows'a da kurulabilir. İlk sürüm için canlıya alma zorunlu değildir.
+Ayrıntılı test sonuçları ve güncel durum `ILERLEME.md` dosyasında tutulacak.
 
-## Klasörlerin sorumlulukları
+## Gereksinim ve fonksiyonlar
 
-- `frontend/`: React uygulaması. `src/app`, `components`, `features`, `services`, `hooks`, `utils`, `styles`.
-- `backend/`: FastAPI uygulaması. `app/api`, `core`, `models`, `schemas`, `services`, `expert_system`; `alembic/` ve `tests/`.
-- `docs/`: geliştirme planı, API sözleşmesi, gereksinim izleme ve aşama notları.
-- `scripts/`: yerel çalıştırma/yedekleme yardımcıları.
-- `.github/workflows/`: otomatik kontrol adımları.
-
-Frontend veritabanına bağlanmaz. Akış: React → FastAPI → PostgreSQL. React geliştirme sunucusu `/api` isteklerini FastAPI'ye iletir; böylece tarayıcı tek origin ve tek hostname kullanır.
-
-## Aşamalar ve kabul ölçütleri
-
-| Aşama | İş | Kontrol | Commit konusu |
-| --- | --- | --- | --- |
-| 0 | Belgeleri ve kapsamı doğrula; planı yaz | FG-01–FG-12 izlenebilirliği | docs: geliştirme planı ve kapsam |
-| 1 | Ayrı frontend/backend; veritabanı, migration, doktor hesabı, giriş/çıkış | Korunan API, yanlış parola, süreli oturum, CSRF | feat: backend oturum ve hasta yönetimi |
-| 2 | Hasta listesi, arama, oluşturma/düzenleme, silme ve hasta ayrıntısı | 20'li sayfalama; tekil T.C.; muayeneli hastayı silmeme | feat: React giriş ve hasta ekranları |
-| 3 | Yeni muayene ve geçmiş; her ziyaret ayrı kayıt | İki ziyaretin bağımsız kalması; URL'deki hasta-muayene ilişkisinin doğrulanması | feat: muayene ve geçmiş |
-| 4 | Hazır semptom listesi; mevcut/yok/bilinmiyor; aramada seçimleri koruma | Bilinmiyor ≠ yok; semptomun tekrarlanmaması | feat: üç durumlu semptom kaydı |
-| 5 | Kaynaklı/sürümlü sınırlı kurallar ve saf Python değerlendirme motoru | Çoklu eşleşme, eşleşmeme, tarih/sürüm/snapshot; eski sonucun güncelliği | feat: açıklanabilir uzman sistem |
-| 6 | Ayrı doktor teşhisi; tedavi; elle ilaç adı/doz/sıklık/süre | Sistem doktor teşhisini değiştirmez; ilaçsız tedavi; ilaç ekle/düzenle/onayla kaldır | feat: teşhis tedavi ve ilaçlar |
-| 7 | Tam akış, klavye, Chrome/Edge, üç ekran boyutu, performans | 100 hasta/500 muayene; liste/arama/değerlendirme ayrı ayrı ≤3 saniye hedefi | test: kabul senaryoları ve düzeltmeler |
-| 8 | PostgreSQL yedek/geri yükleme; temiz Windows kurulumu; raporlar | Geri yüklenen kayıtların doğruluğu; kurulumun tekrarlanabilirliği | docs: kurulum test ve teslim |
-
-Her aşama sonunda önce ilgili kontrol yapılır, ardından commit atılır. Eksik testler yapılmış gibi raporlanmaz. Daha sonraki modüller için boş çalışan ekran izlenimi verilmez; mevcut ilerleme ayrıca kaydedilir.
-
-## Gereksinim — modül eşlemesi
-
-| Kod | Fonksiyon | Yer |
+| Kod | Fonksiyon | Görev |
 | --- | --- | --- |
-| FG-01 | loginUser / logoutUser | auth servisi, giriş ekranı, ortak menü |
-| FG-02 | createPatient | patients servisi ve hasta formu |
-| FG-03 | listPatients | hasta listesi, POST gövdesinde arama, sayfalama |
-| FG-04 | updatePatient | hasta düzenleme formu |
-| FG-05 | deletePatient | hasta ayrıntısı, onay, sunucuda ilişki kontrolü |
-| FG-06 | createExamination | seçilen hastaya yeni muayene |
-| FG-07 | getPatientHistory | hasta ayrıntısı ve muayene ayrıntısı |
-| FG-08 | saveSymptoms | muayene içindeki semptom alanı |
-| FG-09 | evaluateSymptoms | expert-system modülü ve sonuç alanı |
-| FG-10 | saveDiagnosis | muayenede doktor teşhisi |
-| FG-11 | saveTreatment | muayenede tedavi bölümü |
-| FG-12 | saveTreatmentMedication | tedavinin kendi ilaç satırları |
+| FG-01 | loginUser / logoutUser | Giriş ve çıkış |
+| FG-02 | createPatient | Hasta oluşturma |
+| FG-03 | listPatients | Hasta arama ve listeleme |
+| FG-04 | updatePatient | Hasta bilgilerini düzenleme |
+| FG-05 | deletePatient | Uygun hasta kaydını onayla silme |
+| FG-06 | createExamination | Hastaya yeni muayene açma |
+| FG-07 | getPatientHistory | Muayene geçmişini görüntüleme |
+| FG-08 | saveSymptoms | Seçilen semptomları kaydetme |
+| FG-09 | evaluateSymptoms | Uzman sistem değerlendirmesi |
+| FG-10 | saveDiagnosis | Doktor teşhisini kaydetme |
+| FG-11 | saveTreatment | Tedaviyi kaydetme |
+| FG-12 | saveTreatmentMedication | Tedaviye ait ilaçları kaydetme |
 
-Backend içinde Python'un `snake_case` adlandırması, frontend servislerinde belgelerdeki `camelCase` adları kullanılır. Bu isim farkı gereksinim davranışını değiştirmez.
+Frontend servislerinde bu fonksiyon adları kullanılacak. Backend fonksiyonları Python adlandırmasına uygun olarak snake_case biçiminde yazılacak.
 
-## Veri modeli
+## Veri ilişkileri
 
-- `users` → `sessions`: bir doktorun birden fazla oturumu olabilir.
-- `patients` → `examinations`: bir hasta, birçok muayene. Muayene bulunan hasta silinemez.
-- `examinations` ↔ `symptoms`: durum taşıyan `examination_symptoms` ara tablosu.
-- `examinations` → `evaluations`: her çalıştırmada tarihli, sürümlü sonuç snapshot'ı; geçmiş otomatik yeniden hesaplanmaz.
-- `examinations` → `diagnoses`: muayeneye en fazla bir güncel doktor teşhisi, sistem sonucundan ayrı.
-- `examinations` → `treatments` → `treatment_medications`: ilaçsız tedavi ve bir tedavide birden fazla ilaç mümkün.
-- Kurallar sürümlü JSON dosyasındadır; koşullar `present/absent/unknown` ayrımına göre kesin eşleşir. Yüzdelik hastalık ihtimali hesaplanmaz.
+### Mevcut tablolar
 
-İlk migration kullanıcı, oturum, hasta ve temel muayene tablolarını kurar. Diğer tablolar ilgili aşamada ayrı migration ile eklenir; mevcut kayıtlar silinmez.
+- `users`: Doktor hesapları
+- `sessions`: Doktor oturumları
+- `patients`: Hasta bilgileri
+- `examinations`: Hastaya bağlı muayene kayıtları
 
-## Ortak davranış kuralları
+Bir hastanın birden fazla muayenesi olabilir. Muayenesi bulunan hasta silinemez.
 
-Hasta için ad/soyad/doğum tarihi zorunlu; T.C. isteğe bağlı, varsa 11 rakam ve tekil. Doğum tarihi gelecekte olamaz. T.C., arama, teşhis ve notlar URL'ye veya console'a yazılmaz. T.C. doğrulaması kimlik doğrulaması değildir; bu sürümde yalnız biçim ve tekillik kontrol edilir.
+### Planlanan tablolar
 
-Hasta bilgileri tarayıcının kalıcı deposuna yazılmaz. Oturum anahtarı HttpOnly çerezde; CSRF anahtarı yalnız bellekte tutulur. Çıkışta oturum iptal olur ve sayfa ağacı temizlenir. Kaydetme sırasında düğme kapanır; hatada form girdileri korunur. Kaydedilmemiş değişiklikle ayrılmada uyarı verilir.
+- `symptoms`: Semptom listesi
+- `examination_symptoms`: Muayenede seçilen semptomlar ve durumları
+- `evaluations`: Uzman sistem değerlendirmeleri
+- `diagnoses`: Doktorun kaydettiği teşhis
+- `treatments`: Muayeneye ait tedaviler
+- `treatment_medications`: Tedavide kullanılan ilaç bilgileri
 
-Hasta portalı, randevu/takvim, ayrı ilaç kataloğu, Gemini/LLM, otomatik ilaç önerisi, muayene silme ve kullanıcı yönetim ekranı kapsam dışıdır.
+Bir muayeneye en fazla bir güncel doktor teşhisi kaydedilecek. Tedavi ilaç içermeyebilir; ilaç kullanıldığında aynı tedaviye birden fazla ilaç eklenebilecek.
+
+Veritabanı değişiklikleri Alembic güncellemeleriyle uygulanacak.
+
+## Semptomlar ve uzman sistem
+
+Semptomlar hazır listeden seçilecek. Her semptom var, yok veya bilinmiyor olarak kaydedilecek. Bilinmiyor durumu, yok olarak değerlendirilmeyecek. Arama yapılırken önceki seçimler korunacak.
+
+Kurallar, kaynak ve sürüm bilgisiyle JSON dosyalarında tutulacak. Değerlendirme Python ile yapılacak.
+
+Eşleşen olası durumlar ve eşleşme gerekçeleri gösterilecek. Eşleşme bulunmaması ile işlem hatası ayrı mesajlarla belirtilecek. Hastalık olasılığı için yüzdelik değer üretilmeyecek.
+
+Her değerlendirmede tarih, kural sürümü, kullanılan semptomlar ve sonuç kaydedilecek. Önceki değerlendirmeler otomatik olarak yeniden hesaplanmayacak. Semptomlar değiştiğinde önceki sonucun güncel olmadığı belirtilecek.
+
+## Teşhis, tedavi ve ilaçlar
+
+Doktor kendi teşhisini ayrı bir alana yazacak. Uzman sistem bu alanı otomatik değiştirmeyecek.
+
+Tedavi ilgili muayeneye kaydedilecek. İlaç bilgileri doktor tarafından elle girilecek. İlaç adı, doz, kullanım sıklığı ve süre tutulacak. Ayrı ilaç kataloğu veya otomatik ilaç önerisi bulunmayacak.
+
+## Ortak kurallar
+
+- Hasta adı, soyadı ve doğum tarihi zorunlu olacak.
+- T.C. numarası isteğe bağlı olacak; girilirse 11 rakam ve tekil olma kontrolü yapılacak.
+- Doğum tarihi gelecekte olamayacak.
+- Hasta listeleri ve muayene geçmişi sayfalı gösterilecek.
+- Hasta, şikâyet ve teşhis bilgileri URL'ye veya uygulama günlüklerine yazılmayacak.
+- Hasta bilgileri tarayıcının kalıcı deposunda tutulmayacak.
+- Parolalar özetlenerek, oturumlar sunucuda saklanacak.
+- Kaydetme sırasında tekrar gönderim engellenecek.
+- Hata oluştuğunda form girdileri korunacak.
+- Kaydedilmemiş değişikliklerle ayrılmada uyarı gösterilecek.
+
+## Son kontroller ve teslim
+
+Hasta, muayene, semptom, değerlendirme ve tedavi akışları birlikte denenecek. Farklı hastaların kayıtlarının karışmaması ve oturumsuz erişimin engellenmesi kontrol edilecek.
+
+Chrome ve Edge üzerinde kullanım, klavye erişimi ve farklı ekran boyutları test edilecek.
+
+100 hasta ve 500 muayene ile listeleme, arama ve değerlendirme işlemlerinin her biri için en fazla 3 saniye hedefi ölçülecek. Bu değer henüz ölçülmüş bir sonuç değildir.
+
+PostgreSQL yedeği alınacak ve ayrı bir veritabanına geri yüklenerek kontrol edilecek. Kurulum adımları, raporlar ve teslim dosyaları tamamlanacak.
+
+## Kapsam dışında kalanlar
+
+Hasta portalı, randevu ve takvim, kullanıcı yönetim ekranı, muayene silme, ayrı ilaç kataloğu ve dış yapay zekâ servisi bu sürümde bulunmayacak.
