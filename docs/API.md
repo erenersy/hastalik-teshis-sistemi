@@ -1,29 +1,96 @@
-# İlk aşama API sözleşmesi
+# API Dokümantasyonu
 
-Taban: `/api`. JSON alanları `snake_case`; frontend fonksiyonları belgelerdeki `camelCase` adlarıyla tutulur.
+API adresleri `/api` ile başlar. Aşağıdaki tabloda bu ortak başlangıç ayrıca yazılmamıştır.
 
-| Yöntem | Adres | İçerik | Gereksinim |
-| --- | --- | --- | --- |
-| POST | `/auth/login` | `username`, `password` → doktor, CSRF ve HttpOnly çerez | FG-01 |
-| GET | `/auth/session` | Mevcut doktor ve CSRF anahtarı | FG-01 |
-| POST | `/auth/logout` | Sunucu oturumunu iptal eder; 204 | FG-01 |
-| POST | `/patients/search` | `query`, `page` → `items`, `total`, `page`, `page_size=20` | FG-03 |
-| POST | `/patients` | Hasta alanları → yeni hasta; 201 | FG-02 |
-| GET | `/patients/{id}` | Hasta ayrıntısı ve muayene sayısı | FG-03 |
-| PUT | `/patients/{id}` | Hasta alanları → güncel hasta | FG-04 |
-| DELETE | `/patients/{id}` | `confirmed: true` → 204; muayene varsa 409 | FG-05 |
-| GET | `/health` | PostgreSQL bağlantısının durumu; hasta verisi içermez | Altyapı |
+## Kullanılabilir adresler
 
-Hasta alanları: `first_name`, `last_name`, `birth_date` zorunlu; `national_id`, `contact` isteğe bağlı. Yanıtta ayrıca `id`, `patient_number`, `created_at`, `examination_count` vardır. Hasta numarası değişmez veritabanı kimliğinden üretilir: `HST-000001`.
+| Yöntem | Adres | İşlem |
+| --- | --- | --- |
+| POST | `/auth/login` | Doktor girişi |
+| GET | `/auth/session` | Mevcut oturumu kontrol etme |
+| POST | `/auth/logout` | Çıkış yapma |
+| POST | `/patients/search` | Hasta arama ve listeleme |
+| POST | `/patients` | Hasta oluşturma |
+| GET | `/patients/{patient_id}` | Hasta detayını getirme |
+| PUT | `/patients/{patient_id}` | Hasta bilgilerini güncelleme |
+| DELETE | `/patients/{patient_id}` | Hasta kaydını silme |
+| POST | `/patients/{patient_id}/examinations` | Muayene oluşturma |
+| GET | `/patients/{patient_id}/examinations` | Hastanın muayene geçmişini getirme |
+| GET | `/patients/{patient_id}/examinations/{examination_id}` | Muayene detayını getirme |
+| GET | `/health` | Veritabanı bağlantısını kontrol etme |
 
-Arama POST gövdesinde gönderilir; T.C. veya arama metni URL'ye yazılmaz. Ad/soyad araması Türkçe I/İ ayrımını dikkate alır; `%` ve `_` joker olarak çalışmaz.
+## Doktor girişi
 
-## Oturum ve hatalar
+Giriş isteğinde `username` ve `password` alanları gönderilir. Başarılı girişte oturum çerezi oluşturulur ve CSRF anahtarı döndürülür.
 
-Oturumlar sunucuda saklanır. Çerezde rastgele anahtar, veritabanında onun SHA-256 özeti vardır. CSRF anahtarı istemci belleğinde tutulur ve `X-CSRF-Token` başlığında gönderilir. CSRF anahtarı oturum çerezinin yerine geçmez. GET dışındaki korunan uçlar CSRF ve tam `Origin` eşleşmesi ister. Login JSON ve izinli `Origin` ister. İlk sürüm tek origin proxy ile çalışır; CORS açmaz.
+Oturum kontrolü mevcut doktor bilgisini ve CSRF anahtarını getirir. Çıkış işlemi sunucudaki oturumu kapatır.
 
-Çerez `HttpOnly`, `SameSite=Lax`, `Path=/api`; HTTPS kurulursa `COOKIE_SECURE=true` gerekir. Varsayılan oturum 480 dakikadır; GET ile uzatılmaz. Parola Argon2id ile özetlenir. Çıkış sunucu kaydını siler. API yanıtları `Cache-Control: no-store` taşır. Kaynak kontrolü nedeniyle başlıksız CLI login istekleri reddedilir.
+## Hasta bilgileri
 
-Hata yanıtı `message` ve doğrulama hatasında `fields` içerir. Başlıca durumlar: 401 oturum/giriş, 403 kaynak/CSRF, 404 kayıt yok, 409 T.C. çakışması veya bağlı muayene, 422 alan doğrulaması, 503 veritabanı erişimi. SQL ayrıntıları ve gönderilen hasta bilgileri hata yanıtına yazılmaz.
+| Alan | Açıklama | Zorunlu |
+| --- | --- | --- |
+| `first_name` | Ad | Evet |
+| `last_name` | Soyad | Evet |
+| `birth_date` | Doğum tarihi | Evet |
+| `national_id` | T.C. kimlik numarası | Hayır |
+| `contact` | İletişim bilgisi | Hayır |
 
-Muayene, semptom, değerlendirme, doktor teşhisi, tedavi ve ilaç API'leri sonraki aşamalarda eklenecektir. Hasta → muayene → tedavi ilişkileri sunucuda doğrulanacaktır.
+Doğum tarihi gelecekte olamaz. T.C. kimlik numarası girilirse 11 rakamdan oluşmalı ve başka bir hastada kayıtlı olmamalıdır.
+
+Yanıtta ayrıca `id`, `patient_number`, `created_at` ve `examination_count` alanları bulunur.
+
+### Hasta arama
+
+`/patients/search` adresine `query` ve `page` alanları gönderilir. Arama metni boşsa hasta listesi getirilir.
+
+Yanıt `items`, `total`, `page` ve `page_size` alanlarını içerir. Sayfa başına 20 hasta gösterilir. Arama metni URL yerine istek gövdesinde gönderilir.
+
+### Hasta silme
+
+Silme isteğinin gövdesinde `confirmed: true` gönderilmelidir. Muayene geçmişi bulunan hasta silinemez.
+
+## Muayene bilgileri
+
+| Alan | Açıklama | Zorunlu |
+| --- | --- | --- |
+| `examined_at` | Saat dilimi bilgisi içeren muayene tarihi ve saati | Evet |
+| `complaint` | Başvuru şikâyeti, en fazla 5000 karakter | Hayır |
+| `notes` | Doktor notu, en fazla 10000 karakter | Hayır |
+
+Hasta, adresteki `patient_id` üzerinden belirlenir. Muayene oluşturulduğunda yanıtta `id` ve `patient_id` bilgileri de döner.
+
+Her oluşturma isteği yeni bir muayene kaydı açar. Önceki muayeneler değiştirilmez.
+
+### Muayene geçmişi
+
+Sayfa numarası `?page=1` biçiminde gönderilebilir. Varsayılan sayfa 1'dir.
+
+Yanıt `items`, `total`, `page` ve `page_size` alanlarını içerir. Her sayfada en fazla 20 muayene bulunur. Kayıtlar muayene tarihine göre en yeniden eskiye sıralanır.
+
+### Muayene detayı
+
+Muayenenin adreste belirtilen hastaya ait olması gerekir. Muayene bulunamazsa veya başka bir hastaya aitse 404 yanıtı döner.
+
+## Oturum ve istek kontrolü
+
+Hasta ve muayene işlemleri doktor oturumu gerektirir. Oturum çerezi HttpOnly olarak tutulur.
+
+Veri değiştiren korunan isteklerde `X-CSRF-Token` başlığı gönderilir. Bu isteklerde ve giriş işleminde Origin kontrolü de yapılır.
+
+## Hata yanıtları
+
+Hata yanıtlarında `message`, alan doğrulama hatalarında ayrıca `fields` bulunur.
+
+| Durum kodu | Açıklama |
+| --- | --- |
+| 400 | İşlem onayının eksik olması |
+| 401 | Girişin başarısız olması veya geçerli oturum bulunmaması |
+| 403 | Origin veya CSRF kontrolünün başarısız olması |
+| 404 | Hasta ya da muayene kaydının bulunamaması |
+| 409 | T.C. numarası çakışması veya bağlı muayene nedeniyle silinememe |
+| 422 | Alanların eksik ya da geçersiz olması |
+| 503 | Veritabanı işleminde hata oluşması |
+
+## Sonraki bölümler
+
+Semptom, uzman sistem değerlendirmesi, doktor teşhisi, tedavi ve ilaç işlemlerinin API adresleri ilgili bölümler geliştirildikçe eklenecek.
