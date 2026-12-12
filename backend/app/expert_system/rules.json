@@ -1,0 +1,208 @@
+{
+  "version": "1.0.0",
+  "rules": [
+    {
+      "code": "ili",
+      "title": "Grip benzeri hastalık tablosu",
+      "min_age": 18,
+      "source": {"name": "AB 2026/2097, bölüm 3.36", "url": "https://eur-lex.europa.eu/eli/reg_impl/2026/2097/oj", "type": "Sürveyans tanımı"},
+      "note": "Bu sürveyans ölçütü etkeni belirlemez. Hekim değerlendirmesi kullanılır.",
+      "triggers": ["sudden_onset", "infection_judgment", "cough", "sore_throat", "short_breath", "coryza"],
+      "condition": {"minimum": 4, "conditions": [
+        {"field": "sudden_onset", "equals": "mevcut"},
+        {"field": "infection_judgment", "equals": "mevcut"},
+        {"minimum": 1, "conditions": [
+          {"field": "cough", "equals": "mevcut"},
+          {"field": "sore_throat", "equals": "mevcut"},
+          {"field": "short_breath", "equals": "mevcut"},
+          {"field": "coryza", "equals": "mevcut"}
+        ]},
+        {"minimum": 1, "conditions": [
+          {"field": "feverish", "equals": "mevcut"},
+          {"field": "malaise", "equals": "mevcut"},
+          {"field": "headache", "equals": "mevcut"},
+          {"field": "myalgia", "equals": "mevcut"}
+        ]}
+      ]}
+    },
+    {
+      "code": "sinusitis",
+      "title": "Akut bakteriyel sinüzit şüphesi",
+      "min_age": 18,
+      "source": {"name": "CDC, yetişkin ayaktan bakım", "url": "https://www.cdc.gov/antibiotic-use/hcp/clinical-care/adult-outpatient.html", "type": "Kılavuz ölçütleri"},
+      "note": "Düzelmeden uzayan, ağır başlayan veya düzelme sonrası kötüleşen tablolar incelenir.",
+      "triggers": ["runny_nose", "daytime_cough", "facial_pain", "purulent_nasal", "nasal_days", "severe_cdc_pattern", "double_worsening"],
+      "condition": {"minimum": 1, "conditions": [
+        {"minimum": 3, "conditions": [
+          {"field": "nasal_days", "between": [11, 365]},
+          {"field": "no_improvement", "equals": "mevcut"},
+          {"minimum": 1, "conditions": [
+            {"field": "runny_nose", "equals": "mevcut"},
+            {"field": "daytime_cough", "equals": "mevcut"}
+          ]}
+        ]},
+        {"field": "severe_cdc_pattern", "equals": "mevcut"},
+        {"field": "double_worsening", "equals": "mevcut"}
+      ]}
+    },
+    {
+      "code": "rhinitis",
+      "title": "Alerjik rinit ile uyumlu bulgular",
+      "min_age": 18,
+      "source": {"name": "NHS, alerjik rinit", "url": "https://www.nhs.uk/conditions/allergic-rhinitis/", "type": "Belirti örüntüsü"},
+      "note": "Bu örüntü alerjen teması ve tipik belirtilerin birlikteliğini gösterir.",
+      "triggers": ["sneezing", "itchy_nose", "itchy_eyes", "allergen_timing", "runny_nose", "blocked_nose"],
+      "condition": {"minimum": 2, "conditions": [
+        {"field": "allergen_timing", "equals": "mevcut"},
+        {"minimum": 1, "conditions": [
+          {"field": "sneezing", "equals": "mevcut"},
+          {"field": "itchy_nose", "equals": "mevcut"},
+          {"minimum": 2, "conditions": [
+            {"field": "itchy_eyes", "equals": "mevcut"},
+            {"minimum": 1, "conditions": [
+              {"field": "runny_nose", "equals": "mevcut"},
+              {"field": "blocked_nose", "equals": "mevcut"}
+            ]}
+          ]}
+        ]}
+      ]}
+    },
+    {
+      "code": "asthma",
+      "title": "Astım açısından değerlendirmeye uygun öykü",
+      "min_age": 18,
+      "source": {"name": "BTS / NICE / SIGN NG245, bölüm 1.1", "url": "https://www.nice.org.uk/guidance/ng245/chapter/Recommendations", "type": "Öykü örüntüsü"},
+      "note": "Öykü değerlendirmesidir. Tanıyı desteklemek için objektif test gerekir.",
+      "triggers": ["wheeze", "short_breath", "chest_tightness", "cough", "variable_breathing"],
+      "condition": {"minimum": 2, "conditions": [
+        {"field": "variable_breathing", "equals": "mevcut"},
+        {"minimum": 1, "conditions": [
+          {"field": "wheeze", "equals": "mevcut"},
+          {"field": "short_breath", "equals": "mevcut"},
+          {"field": "chest_tightness", "equals": "mevcut"},
+          {"field": "cough", "equals": "mevcut"}
+        ]}
+      ]}
+    },
+    {
+      "code": "centor",
+      "title": "Akut boğaz ağrısında Centor 3–4 aralığı",
+      "min_age": 18,
+      "source": {"name": "NICE NG84, Centor ölçütleri", "url": "https://www.nice.org.uk/guidance/ng84", "type": "Klinik skor aralığı"},
+      "note": "Centor ölçütlerinden en az üçü karşılandı. Klinik karar hekim tarafından verilir.",
+      "triggers": ["sore_throat", "acute_throat", "tonsil_exudate", "tender_cervical_nodes"],
+      "condition": {"minimum": 3, "conditions": [
+        {"field": "sore_throat", "equals": "mevcut"},
+        {"field": "acute_throat", "equals": "mevcut"},
+        {"minimum": 3, "conditions": [
+          {"field": "tonsil_exudate", "equals": "mevcut"},
+          {"field": "tender_cervical_nodes", "equals": "mevcut"},
+          {"field": "fever_over_38", "equals": "mevcut"},
+          {"field": "cough", "equals": "yok"}
+        ]}
+      ]}
+    },
+    {
+      "code": "migraine",
+      "title": "Aurasız migrenle uyumlu baş ağrısı örüntüsü",
+      "min_age": 18,
+      "source": {"name": "IHS, ICHD-3 1.1", "url": "https://ichd-3.org/1-migraine/1-1-migraine-without-aura/", "type": "ICHD-3 A–D ölçütleri"},
+      "note": "Atak özellikleri ICHD-3 A–D ile uyumlu. Alternatif tanıların dışlanması hekime aittir.",
+      "triggers": ["headache", "migraine_attacks", "migraine_hours"],
+      "condition": {"minimum": 6, "conditions": [
+        {"field": "headache", "equals": "mevcut"},
+        {"field": "headache_reviewed", "equals": "mevcut"},
+        {"field": "migraine_attacks", "between": [5, 10000]},
+        {"field": "migraine_hours", "between": [4, 72]},
+        {"minimum": 2, "conditions": [
+          {"field": "unilateral", "equals": "mevcut"},
+          {"field": "pulsating", "equals": "mevcut"},
+          {"field": "moderate_severe", "equals": "mevcut"},
+          {"field": "activity_aggravates", "equals": "mevcut"}
+        ]},
+        {"minimum": 1, "conditions": [
+          {"field": "headache_nausea", "equals": "mevcut"},
+          {"minimum": 2, "conditions": [
+            {"field": "photophobia", "equals": "mevcut"},
+            {"field": "phonophobia", "equals": "mevcut"}
+          ]}
+        ]}
+      ]}
+    },
+    {
+      "code": "tension",
+      "title": "Sık epizodik gerilim tipi baş ağrısıyla uyumlu örüntü",
+      "min_age": 18,
+      "source": {"name": "IHS, ICHD-3 2.2", "url": "https://ichd-3.org/2-tension-type-headache/2-2-frequent-episodic-tension-type-headache/", "type": "ICHD-3 A–D ölçütleri"},
+      "note": "Atak özellikleri ICHD-3 A–D ile uyumlu. Alternatif tanıların dışlanması hekime aittir.",
+      "triggers": ["headache", "tension_episodes", "tension_minutes"],
+      "condition": {"minimum": 8, "conditions": [
+        {"field": "headache", "equals": "mevcut"},
+        {"field": "headache_reviewed", "equals": "mevcut"},
+        {"field": "tension_episodes", "between": [10, 10000]},
+        {"field": "tension_frequency", "equals": "mevcut"},
+        {"field": "tension_minutes", "between": [30, 10080]},
+        {"minimum": 2, "conditions": [
+          {"field": "bilateral", "equals": "mevcut"},
+          {"field": "pressing", "equals": "mevcut"},
+          {"field": "mild_moderate", "equals": "mevcut"},
+          {"field": "activity_aggravates", "equals": "yok"}
+        ]},
+        {"field": "headache_nausea", "equals": "yok"},
+        {"minimum": 1, "conditions": [
+          {"field": "photophobia", "equals": "yok"},
+          {"field": "phonophobia", "equals": "yok"}
+        ]}
+      ]}
+    },
+    {
+      "code": "diarrhea",
+      "title": "Akut ishal tablosu",
+      "min_age": 18,
+      "source": {"name": "WHO, ishalli hastalıklar", "url": "https://www.who.int/news-room/fact-sheets/detail/Diarrhoeal-disease", "type": "Klinik tablo tanımı"},
+      "note": "Dışkı kıvamı, sıklığı ve süre değerlendirildi. Neden ayrı değerlendirilir.",
+      "triggers": ["loose_stools", "stools_per_day", "diarrhea_days"],
+      "condition": {"minimum": 3, "conditions": [
+        {"field": "loose_stools", "equals": "mevcut"},
+        {"field": "diarrhea_days", "between": [0, 13]},
+        {"minimum": 1, "conditions": [
+          {"field": "stools_per_day", "between": [3, 100]},
+          {"field": "above_normal_stools", "equals": "mevcut"}
+        ]}
+      ]}
+    },
+    {
+      "code": "reflux",
+      "title": "Gastroözofageal reflüyle uyumlu belirtiler",
+      "min_age": 18,
+      "source": {"name": "ACG, gastroözofageal reflü kılavuzu", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8754510/", "type": "Belirti örüntüsü"},
+      "note": "Tipik belirti örüntüsüdür. Diğer olası nedenleri hekim değerlendirir.",
+      "triggers": ["heartburn", "regurgitation"],
+      "condition": {"minimum": 2, "conditions": [
+        {"minimum": 1, "conditions": [
+          {"field": "heartburn", "equals": "mevcut"},
+          {"field": "regurgitation", "equals": "mevcut"}
+        ]},
+        {"field": "reflux_alarm", "equals": "yok"}
+      ]}
+    },
+    {
+      "code": "uti",
+      "title": "Alt idrar yolu enfeksiyonu şüphesi",
+      "min_age": 18,
+      "max_age": 64,
+      "source": {"name": "NICE QS90, 65 yaş altı kadınlar", "url": "https://www.nice.org.uk/guidance/qs90/chapter/Quality-statement-1-Diagnosing-urinary-tract-infections-in-women-under-65", "type": "Kılavuz ölçütleri"},
+      "note": "Kural, 18–64 yaş grubunda uygunluk ve dışlama koşulları doğrulandığında uygulanır.",
+      "triggers": ["dysuria", "nocturia", "cloudy_urine"],
+      "condition": {"minimum": 3, "conditions": [
+        {"field": "uti_in_scope", "equals": "mevcut"},
+        {"field": "uti_exclusions", "equals": "mevcut"},
+        {"minimum": 2, "conditions": [
+          {"field": "dysuria", "equals": "mevcut"},
+          {"field": "nocturia", "equals": "mevcut"},
+          {"field": "cloudy_urine", "equals": "mevcut"}
+        ]}
+      ]}
+    }
+  ]
+}

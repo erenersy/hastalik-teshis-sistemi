@@ -2,6 +2,8 @@ import { useEffect, useState } from "react";
 import { Alert } from "../../components/common/Alert";
 import { useUnsavedChanges } from "../../hooks/useUnsavedChanges";
 import { symptomService } from "../../services/symptomService";
+import { evaluationService } from "../../services/evaluationService";
+import { EvaluationResult } from "./EvaluationResult";
 
 const statusLabels = {
   mevcut: "Mevcut",
@@ -56,6 +58,13 @@ function SymptomField({ field, value, onChange }) {
   );
 }
 
+function sameSelections(first, second) {
+  return (
+    Object.keys(first).length === Object.keys(second).length &&
+    Object.entries(first).every(([code, value]) => second[code] === value)
+  );
+}
+
 export function SymptomsSection({ patientId, examinationId }) {
   const [catalog, setCatalog] = useState(null);
   const [saved, setSaved] = useState({});
@@ -67,9 +76,21 @@ export function SymptomsSection({ patientId, examinationId }) {
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
 
-  const dirty =
-    Object.keys(saved).length !== Object.keys(draft).length ||
-    Object.entries(draft).some(([code, value]) => saved[code] !== value);
+  const [evaluation, setEvaluation] = useState(undefined);
+  const [evaluationError, setEvaluationError] = useState("");
+
+  const dirty = !sameSelections(draft, saved);
+  const canEvaluate = Object.values(draft).some(
+    (value) => value === "mevcut" || value === "yok",
+  );
+
+  let outdatedMessage = "";
+  if (evaluation && !sameSelections(draft, evaluation.findings)) {
+    outdatedMessage = "Semptomlar değişti. Yeniden değerlendirin.";
+  } else if (evaluation && !evaluation.current) {
+    outdatedMessage = "Önceki değerlendirme güncel değil. Yeniden değerlendirin.";
+  }
+
   useUnsavedChanges(dirty);
 
   useEffect(() => {
@@ -90,6 +111,16 @@ export function SymptomsSection({ patientId, examinationId }) {
       })
       .finally(() => {
         if (!controller.signal.aborted) setLoading(false);
+      });
+
+    setEvaluationError("");
+    evaluationService
+      .getEvaluation(patientId, examinationId, controller.signal)
+      .then((data) => {
+        if (!controller.signal.aborted) setEvaluation(data);
+      })
+      .catch((err) => {
+        if (!controller.signal.aborted) setEvaluationError(err.message);
       });
 
     return () => controller.abort();
@@ -116,7 +147,8 @@ export function SymptomsSection({ patientId, examinationId }) {
 
   async function save(event) {
     event.preventDefault();
-    if (!dirty || saving) return;
+    const evaluate = event.nativeEvent.submitter?.value === "evaluate";
+    if (saving || (evaluate ? !canEvaluate : !dirty)) return;
 
     setSaving(true);
     setError("");
@@ -132,6 +164,21 @@ export function SymptomsSection({ patientId, examinationId }) {
       setSaved(data.selections);
       setDraft(data.selections);
       setNotice("Belirtiler kaydedildi.");
+
+      if (evaluate) {
+        setEvaluationError("");
+        try {
+          const result = await evaluationService.evaluateSymptoms(
+            patientId,
+            examinationId,
+            data.selections,
+          );
+          setEvaluation(result);
+          setNotice("Değerlendirme kaydedildi.");
+        } catch (err) {
+          setEvaluationError(err.message);
+        }
+      }
     } catch (err) {
       setError(err.message);
     } finally {
@@ -190,13 +237,23 @@ export function SymptomsSection({ patientId, examinationId }) {
                 </p>
               </div>
 
-              <button
-                className="button primary"
-                type="submit"
-                disabled={!dirty || saving}
-              >
-                {saving ? "Kaydediliyor…" : "Belirtileri kaydet"}
-              </button>
+              <div className="symptoms-actions">
+                <button
+                  className="button"
+                  type="submit"
+                  disabled={!dirty || saving}
+                >
+                  {saving ? "İşleniyor…" : "Belirtileri kaydet"}
+                </button>
+                <button
+                  className="button primary"
+                  type="submit"
+                  value="evaluate"
+                  disabled={!canEvaluate || saving}
+                >
+                  Değerlendir
+                </button>
+              </div>
             </div>
 
             {search ? (
@@ -236,6 +293,12 @@ export function SymptomsSection({ patientId, examinationId }) {
           </fieldset>
         </form>
       )}
+
+      <EvaluationResult
+        evaluation={evaluation}
+        outdatedMessage={outdatedMessage}
+        error={evaluationError}
+      />
     </section>
   );
 }

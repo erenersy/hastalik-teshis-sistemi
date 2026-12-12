@@ -935,3 +935,28 @@ textarea:disabled {
 .symptoms-selection strong {
   margin-left: 4px;
 }
+
+.symptoms-overview .symptoms-actions {
+  flex: 0 1 auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.evaluation-section {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+}
+
+.evaluation-match {
+  margin-bottom: 14px;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+}
+
+.evaluation-match h4 {
+  margin: 0 0 8px;
+}
