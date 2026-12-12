@@ -1,0 +1,70 @@
+{
+  "Solunum ve burun": {
+    "sudden_onset": "Solunum belirtileri aniden başladı",
+    "cough": "Öksürük",
+    "daytime_cough": "Gündüz öksürüğü",
+    "short_breath": "Nefes darlığı",
+    "coryza": "Nezle belirtileri",
+    "runny_nose": "Burun akıntısı",
+    "blocked_nose": "Burun tıkanıklığı",
+    "feverish": "Ölçülen ateş veya ateş hissi",
+    "malaise": "Halsizlik",
+    "myalgia": "Kas ağrısı",
+    "infection_judgment": "Hekim solunum tablosunu enfeksiyonla ilişkili değerlendiriyor",
+    "facial_pain": "Yüz ağrısı",
+    "purulent_nasal": "İrinli burun akıntısı",
+    "nasal_days": {"name": "Solunum veya sinüs belirtilerinin süresi (gün)", "numeric_max": 365},
+    "no_improvement": "Bu süre boyunca belirtilerde düzelme olmadı",
+    "severe_cdc_pattern": "39 °C veya üzeri ateşle birlikte yüz ağrısı ya da irinli akıntı 3–4 günden uzun sürdü",
+    "double_worsening": "5–6 günlük viral tablonun düzelmesinden sonra ateş, gündüz öksürüğü veya burun akıntısı yeni başladı ya da 3–4 gün kötüleşti",
+    "sneezing": "Hapşırma",
+    "itchy_nose": "Burun kaşıntısı",
+    "itchy_eyes": "Göz kaşıntısı",
+    "allergen_timing": "Belirtiler alerjen temasıyla ilişkili",
+    "wheeze": "Hırıltı",
+    "chest_tightness": "Göğüste sıkışma",
+    "variable_breathing": "Solunum belirtileri gece, mevsim veya tetikleyiciyle değişiyor"
+  },
+  "Boğaz": {
+    "sore_throat": "Boğaz ağrısı",
+    "acute_throat": "Boğaz ağrısı akut başladı",
+    "tonsil_exudate": "Bademcikte eksüda",
+    "tender_cervical_nodes": "Boynun önünde hassas lenf düğümü",
+    "fever_over_38": "38 °C üzerinde ateş öyküsü"
+  },
+  "Baş ağrısı": {
+    "headache": "Baş ağrısı",
+    "headache_reviewed": "Hekim ikincil nedenleri ve diğer baş ağrısı tanılarını değerlendirdi",
+    "migraine_attacks": {"name": "Aurasız, girilen özelliklere uyan atak sayısı", "numeric_max": 10000},
+    "migraine_hours": {"name": "Tedavisiz veya başarısız tedaviyle atak süresi (saat)", "numeric_max": 1000},
+    "unilateral": "Ağrı tek taraflı",
+    "pulsating": "Ağrı zonklayıcı",
+    "moderate_severe": "Ağrı orta veya şiddetli",
+    "activity_aggravates": "Günlük hareket ağrıyı artırıyor veya hasta hareketten kaçınıyor",
+    "headache_nausea": "Baş ağrısı sırasında bulantı veya kusma",
+    "photophobia": "Baş ağrısı sırasında ışık hassasiyeti",
+    "phonophobia": "Baş ağrısı sırasında ses hassasiyeti",
+    "tension_episodes": {"name": "Gerilim tipi örüntüyle uyumlu atak sayısı", "numeric_max": 10000},
+    "tension_frequency": "Üç aydan uzun süredir ayda ortalama 1–14 gün baş ağrısı",
+    "tension_minutes": {"name": "Baş ağrısı atağının süresi (dakika)", "numeric_max": 40320},
+    "bilateral": "Ağrı iki taraflı",
+    "pressing": "Ağrı baskı veya sıkışma biçiminde",
+    "mild_moderate": "Ağrı hafif veya orta şiddette"
+  },
+  "Sindirim": {
+    "loose_stools": "Sulu veya gevşek dışkı",
+    "stools_per_day": {"name": "24 saatte sulu veya gevşek dışkılama sayısı", "numeric_max": 100},
+    "above_normal_stools": "Dışkılama sıklığı kişinin olağan sıklığından fazla",
+    "diarrhea_days": {"name": "İshal süresi (gün)", "numeric_max": 3650},
+    "heartburn": "Göğüs kemiği arkasında yanma",
+    "regurgitation": "Mide içeriğinin ağza gelmesi",
+    "reflux_alarm": "Yutma güçlüğü, sindirim sistemi kanaması veya açıklanamayan kilo kaybı"
+  },
+  "İdrar yolları": {
+    "uti_in_scope": "Hasta 18–64 yaşında, gebe olmayan ve kateter kullanmayan kadın",
+    "uti_exclusions": "Hekim vajinal veya üretral nedenleri ve üst enfeksiyon uyarılarını değerlendirdi, dışlama bulgusu saptamadı",
+    "dysuria": "İdrar yaparken yanma veya ağrı",
+    "nocturia": "Yeni başlayan gece idrara çıkma",
+    "cloudy_urine": "Gözle görülen bulanık idrar"
+  }
+}

@@ -863,3 +863,75 @@ textarea:disabled {
     width: 100%;
   }
 }
+
+.symptoms-fields {
+  padding: 0;
+  margin: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.symptoms-card details {
+  margin-bottom: 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.symptoms-card summary {
+  padding: 12px 14px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.symptoms-card details .form-grid {
+  padding: 4px 14px;
+}
+
+.symptoms-card select {
+  width: 100%;
+  min-width: 0;
+  height: 46px;
+  padding: 8px 12px;
+  border: 1px solid #cad4e1;
+  border-radius: 8px;
+  background: white;
+  color: #17243b;
+  font: inherit;
+}
+
+.symptoms-overview {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px 20px;
+  margin-bottom: 18px;
+}
+
+.symptoms-overview > div {
+  min-width: 0;
+  flex: 1 1 320px;
+}
+
+.symptoms-overview h3 {
+  margin-bottom: 8px;
+}
+
+.symptoms-overview p {
+  margin: 0;
+}
+
+.symptoms-selection {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  padding: 0;
+  margin: 0 0 8px;
+  list-style: none;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.symptoms-selection strong {
+  margin-left: 4px;
+}

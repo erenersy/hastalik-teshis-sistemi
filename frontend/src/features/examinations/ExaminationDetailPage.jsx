@@ -3,6 +3,7 @@ import { Link, useLocation, useParams } from "react-router-dom";
 import { patientService } from "../../services/patientService";
 import { examinationService } from "../../services/examinationService";
 import { Alert } from "../../components/common/Alert";
+import { SymptomsSection } from "./SymptomsSection";
 
 function formatDateTime(value) {
   return new Intl.DateTimeFormat("tr-TR", {
@@ -135,6 +136,11 @@ export function ExaminationDetailPage() {
                 {data.examination.notes || "Not eklenmedi."}
               </p>
             </section>
+            <SymptomsSection
+              key={`${hastaId}/${muayeneId}`}
+              patientId={hastaId}
+              examinationId={muayeneId}
+            />
           </>
         )
       )}

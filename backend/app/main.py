@@ -5,13 +5,14 @@ from sqlalchemy import text
 from sqlalchemy.exc import SQLAlchemyError
 from starlette.exceptions import HTTPException
 
-from app.api import auth, examinations, patients
+from app.api import auth, examinations, patients, symptoms
 from app.core.database import engine
 
 app = FastAPI(title="Hastalık Teşhis Sistemi", version="0.1.0")
 app.include_router(auth.router, prefix="/api")
 app.include_router(patients.router, prefix="/api")
 app.include_router(examinations.router, prefix="/api")
+app.include_router(symptoms.router, prefix="/api")
 
 
 @app.middleware("http")
