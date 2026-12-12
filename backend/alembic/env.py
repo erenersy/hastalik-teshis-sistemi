@@ -1,6 +1,7 @@
 from alembic import context
 from app import models  # noqa: F401
 from app.core.database import Base, engine
+from app.models import clinical  # noqa: F401
 
 target_metadata = Base.metadata
 
