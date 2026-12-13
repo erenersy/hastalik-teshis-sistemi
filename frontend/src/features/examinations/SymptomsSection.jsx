@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 import { Alert } from "../../components/common/Alert";
-import { useUnsavedChanges } from "../../hooks/useUnsavedChanges";
 import { symptomService } from "../../services/symptomService";
 import { evaluationService } from "../../services/evaluationService";
 import { EvaluationResult } from "./EvaluationResult";
@@ -65,7 +64,7 @@ function sameSelections(first, second) {
   );
 }
 
-export function SymptomsSection({ patientId, examinationId }) {
+export function SymptomsSection({ patientId, examinationId, onDirtyChange }) {
   const [catalog, setCatalog] = useState(null);
   const [saved, setSaved] = useState({});
   const [draft, setDraft] = useState({});
@@ -90,8 +89,10 @@ export function SymptomsSection({ patientId, examinationId }) {
   } else if (evaluation && !evaluation.current) {
     outdatedMessage = "Önceki değerlendirme güncel değil. Yeniden değerlendirin.";
   }
-
-  useUnsavedChanges(dirty);
+  useEffect(() => {
+    onDirtyChange(dirty);
+    return () => onDirtyChange(false);
+  }, [dirty, onDirtyChange]);
 
   useEffect(() => {
     const controller = new AbortController();
