@@ -67,13 +67,18 @@ export function TreatmentsSection({ patientId, examinationId, onDirtyChange }) {
     descriptionInput.current?.focus();
   }
 
+  function showDescriptionError(message) {
+    setFieldError(message);
+    requestAnimationFrame(() => descriptionInput.current?.focus());
+  }
+
   async function save(event) {
     event.preventDefault();
     if (saving || !dirty) return;
 
     const description = draft.trim();
     if (!description) {
-      setFieldError("Tedavi açıklaması boş bırakılamaz.");
+      showDescriptionError("Tedavi açıklaması boş bırakılamaz.");
       return;
     }
 
@@ -106,7 +111,7 @@ export function TreatmentsSection({ patientId, examinationId, onDirtyChange }) {
       setDraft("");
       setNotice(editing ? "Tedavi güncellendi." : "Tedavi kaydedildi.");
     } catch (err) {
-      if (err.fields?.description) setFieldError(err.fields.description);
+      if (err.fields?.description) showDescriptionError(err.fields.description);
       else setError(err.message);
     } finally {
       setSaving(false);

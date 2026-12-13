@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Alert } from "../../components/common/Alert";
 import { diagnosisService } from "../../services/diagnosisService";
 
@@ -11,6 +11,7 @@ export function DiagnosisSection({ patientId, examinationId, onDirtyChange }) {
   const [error, setError] = useState("");
   const [fieldError, setFieldError] = useState("");
   const [notice, setNotice] = useState("");
+  const descriptionInput = useRef(null);
 
   const dirty = draft !== (saved ?? "");
 
@@ -41,12 +42,18 @@ export function DiagnosisSection({ patientId, examinationId, onDirtyChange }) {
     return () => controller.abort();
   }, [patientId, examinationId, retry]);
 
+  function showDescriptionError(message) {
+    setFieldError(message);
+    requestAnimationFrame(() => descriptionInput.current?.focus());
+  }
+
   async function save(event) {
     event.preventDefault();
     const description = draft.trim();
     if (saving || !dirty) return;
+
     if (!description) {
-      setFieldError("Teşhis metni boş bırakılamaz.");
+      showDescriptionError("Teşhis metni boş bırakılamaz.");
       return;
     }
 
@@ -66,7 +73,7 @@ export function DiagnosisSection({ patientId, examinationId, onDirtyChange }) {
       setDraft(data.description);
       setNotice("Doktor teşhisi kaydedildi.");
     } catch (err) {
-      if (err.fields?.description) setFieldError(err.fields.description);
+      if (err.fields?.description) showDescriptionError(err.fields.description);
       else setError(err.message);
     } finally {
       setSaving(false);
@@ -97,6 +104,7 @@ export function DiagnosisSection({ patientId, examinationId, onDirtyChange }) {
             <label htmlFor="diagnosis-description">Teşhis metni *</label>
             <textarea
               id="diagnosis-description"
+              ref={descriptionInput}
               rows={4}
               maxLength={10000}
               required
