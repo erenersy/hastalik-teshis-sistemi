@@ -1,6 +1,6 @@
 # API Dokümantasyonu
 
-API adresleri `/api` ile başlar. Aşağıdaki tabloda bu ortak başlangıç ayrıca yazılmamıştır.
+API adresleri `/api` ile başlar. Aşağıdaki ilk tabloda bu ortak başlangıç ayrıca yazılmamıştır.
 
 ## Kullanılabilir adresler
 
@@ -43,11 +43,11 @@ Yanıtta ayrıca `id`, `patient_number`, `created_at` ve `examination_count` ala
 
 `/patients/search` adresine `query` ve `page` alanları gönderilir. Arama metni boşsa hasta listesi getirilir.
 
-Yanıt `items`, `total`, `page` ve `page_size` alanlarını içerir. Sayfa başına 20 hasta gösterilir. Arama metni URL yerine istek gövdesinde gönderilir.
+Yanıt `items`, `total`, `page` ve `page_size` alanlarını içerir. Sayfa başına 20 hasta gösterilir. Arama metni istek gövdesinde gönderilir.
 
 ### Hasta silme
 
-Silme isteğinin gövdesinde `confirmed: true` gönderilmelidir. Muayene geçmişi bulunan hasta silinemez.
+Silme isteğinin gövdesinde `confirmed: true` gönderilmelidir. Sistem, yalnızca muayene geçmişi bulunmayan hastaların silinmesine izin verir.
 
 ## Muayene bilgileri
 
@@ -57,9 +57,7 @@ Silme isteğinin gövdesinde `confirmed: true` gönderilmelidir. Muayene geçmi�
 | `complaint` | Başvuru şikâyeti, en fazla 5000 karakter | Hayır |
 | `notes` | Doktor notu, en fazla 10000 karakter | Hayır |
 
-Hasta, adresteki `patient_id` üzerinden belirlenir. Muayene oluşturulduğunda yanıtta `id` ve `patient_id` bilgileri de döner.
-
-Her oluşturma isteği yeni bir muayene kaydı açar. Önceki muayeneler değiştirilmez.
+Hasta, adresteki `patient_id` üzerinden belirlenir. Muayene oluşturulduğunda yanıtta `id` ve `patient_id` bilgileri de döner. Her oluşturma isteği yeni bir muayene kaydı açar.
 
 ### Muayene geçmişi
 
@@ -70,6 +68,30 @@ Yanıt `items`, `total`, `page` ve `page_size` alanlarını içerir. Her sayfada
 ### Muayene detayı
 
 Muayenenin adreste belirtilen hastaya ait olması gerekir. Muayene bulunamazsa veya başka bir hastaya aitse 404 yanıtı döner.
+
+## Muayeneye bağlı klinik kayıtlar
+
+Aşağıdaki yollar `/api/patients/{patient_id}/examinations/{examination_id}` adresine eklenir.
+
+| Yöntem | Yol | İşlem ve istek gövdesi |
+| --- | --- | --- |
+| GET | `/symptoms` | Belirti kataloğunu ve kayıtlı seçimleri getirir. |
+| PUT | `/symptoms` | Belirtileri kaydeder. `selections` ve `previous_selections` gönderilir. |
+| GET | `/evaluation` | Son değerlendirmeyi getirir. Kayıt yoksa `null` döner. |
+| POST | `/evaluation` | Kayıtlı belirtileri değerlendirip sonucu kaydeder. `selections` gönderilir. |
+| GET | `/diagnosis` | Doktor teşhisinin `description` alanını getirir. Kayıt yoksa alan `null` döner. |
+| PUT | `/diagnosis` | Teşhisi kaydeder veya günceller. `description` ve `previous_description` gönderilir. İlk kayıtta önceki değer `null` olur. |
+| GET | `/treatments` | Muayenenin tedavilerini listeler. |
+| POST | `/treatments` | Tedavi oluşturur. `description` gönderilir. |
+| PUT | `/treatments/{treatment_id}` | Tedaviyi günceller. `description` ve `previous_description` gönderilir. |
+| GET | `/treatments/{treatment_id}/medications` | Tedaviye ait ilaçları listeler. |
+| POST | `/treatments/{treatment_id}/medications` | İlaç ekler. `name`, `dose`, `frequency` ve `duration` gönderilir. |
+| PUT | `/treatments/{treatment_id}/medications/{medication_id}` | İlacı günceller. Dört alan gövdede, önceki kayıt `previous` alanında gönderilir. |
+| DELETE | `/treatments/{treatment_id}/medications/{medication_id}` | İlacı kaldırır. Mevcut ilaç kaydı doğrudan gövdede gönderilir. Başarıda 204 döner. |
+
+Belirti seçimleri kodlarıyla gönderilir. Durum alanları `mevcut`, `yok` veya `bilinmiyor` değerini alır. Sayısal bulgular katalogdaki sınırlar içinde tamsayı olarak gönderilir. Değerlendirme sonucu gerekçeler, tarih, kural sürümü ve güncellik bilgisiyle döner.
+
+Tedavi ve ilaç oluşturma yanıtlarında yeni kaydın `id` alanı bulunur. İlaç adı, doz, kullanım sıklığı ve süre alanları metindir ve en fazla 120 karakter alır. İlaçsız tedavi kaydedilebilir.
 
 ## Oturum ve istek kontrolü
 
@@ -86,11 +108,7 @@ Hata yanıtlarında `message`, alan doğrulama hatalarında ayrıca `fields` bul
 | 400 | İşlem onayının eksik olması |
 | 401 | Girişin başarısız olması veya geçerli oturum bulunmaması |
 | 403 | Origin veya CSRF kontrolünün başarısız olması |
-| 404 | Hasta ya da muayene kaydının bulunamaması |
-| 409 | T.C. numarası çakışması veya bağlı muayene nedeniyle silinememe |
+| 404 | İstenen kaydın bulunamaması |
+| 409 | T.C. numarası çakışması, bağlı muayene nedeniyle silinememe veya önceki kayıtla çakışma |
 | 422 | Alanların eksik ya da geçersiz olması |
 | 503 | Veritabanı işleminde hata oluşması |
-
-## Sonraki bölümler
-
-Semptom, uzman sistem değerlendirmesi, doktor teşhisi, tedavi ve ilaç işlemlerinin API adresleri ilgili bölümler geliştirildikçe eklenecek.
