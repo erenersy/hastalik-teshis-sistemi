@@ -6,6 +6,7 @@ import { Alert } from "../../components/common/Alert";
 import { SymptomsSection } from "./SymptomsSection";
 import { useUnsavedChanges } from "../../hooks/useUnsavedChanges";
 import { DiagnosisSection } from "./DiagnosisSection";
+import { TreatmentsSection } from "./TreatmentsSection";
 
 function formatDateTime(value) {
   return new Intl.DateTimeFormat("tr-TR", {
@@ -24,8 +25,9 @@ export function ExaminationDetailPage() {
   const [error, setError] = useState("");
   const [symptomsDirty, setSymptomsDirty] = useState(false);
   const [diagnosisDirty, setDiagnosisDirty] = useState(false);
+  const [treatmentsDirty, setTreatmentsDirty] = useState(false);
 
-  useUnsavedChanges(symptomsDirty || diagnosisDirty);
+  useUnsavedChanges(symptomsDirty || diagnosisDirty || treatmentsDirty);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -153,6 +155,12 @@ export function ExaminationDetailPage() {
               patientId={hastaId}
               examinationId={muayeneId}
               onDirtyChange={setDiagnosisDirty}
+            />
+            <TreatmentsSection
+              key={`treatments-${hastaId}/${muayeneId}`}
+              patientId={hastaId}
+              examinationId={muayeneId}
+              onDirtyChange={setTreatmentsDirty}
             />
           </>
         )
