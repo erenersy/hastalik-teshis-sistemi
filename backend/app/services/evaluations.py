@@ -35,7 +35,7 @@ def examination_age(db: Session, patient_id: int, examination_id: int) -> int:
         birth_date.month,
         birth_date.day,
     )
-    return exam_date.year - birth_date.year - int(birthday_passed)
+    return exam_date.year - birth_date.year - int(not birthday_passed)
 
 
 def latest_evaluation(db: Session, examination_id: int) -> Evaluation | None:
