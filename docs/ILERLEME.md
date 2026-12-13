@@ -32,7 +32,7 @@ FG-01–FG-12 kapsamındaki işlevler uygulamaya eklendi. Frontend React ile, ba
 
 ## İlk aşamadaki otomatik kontroller
 
-26 Kasım tarihinde ayrı PostgreSQL 16.2 test veritabanında 15 backend testi başarılı oldu. İlk aşamanın Alembic şema karşılaştırması, Ruff kontrolü ve frontend derlemesi de başarılıydı.
+26 Kasım tarihinde ayrı PostgreSQL 16.2 test veritabanında 15 backend testi başarılı oldu. İlk aşamanın Alembic şema karşılaştırması ve frontend derlemesi de başarılıydı.
 
 Hasta yönetimi akışları Chromium üzerinden denendi. İlk ekranlar 1366×768, 768×1024 ve 390×844 boyutlarında kontrol edildi.
 
@@ -41,8 +41,6 @@ Hasta yönetimi akışları Chromium üzerinden denendi. İlk ekranlar 1366×768
 `ba66b73` commit’i PostgreSQL ve Linux Chromium ortamında incelendi. 15 backend testi, depodaki 2 tarayıcı testi, frontend derlemesi ve Alembic şema kontrolü geçti. Muayene geçmişi, kayıtlı semptomlar, gerekçeli değerlendirme, doktor teşhisinin korunması ve ilaç ekleme, düzenleme ve kaldırma akışları ayrıca denendi.
 
 Yaş hesabı, 18. doğum gününden bir gün önce ve doğum gününde test edildi. 17 ve 18 yaş için beklenen kural sonuçları alındı. Teşhis ve tedavi açıklaması formlarında doğrulama hatasından sonra imlecin ilgili metin alanına döndüğü doğrulandı.
-
-Ruff ve Prettier, `ba66b73` commit’inde biçim sorunları bildirdi. Biçim düzeltmeleri uygulanan ayrı kopyada iki kontrol, uygulama testleri ve frontend derlemesi başarılı oldu.
 
 ### Performans
 

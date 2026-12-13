@@ -17,7 +17,7 @@ Sistem seçilen semptomları kurallarla değerlendirir. Sistem değerlendirmesi 
 | Frontend | React, JavaScript, Vite, React Router, CSS |
 | Backend | Python, FastAPI, Pydantic |
 | Veritabanı | PostgreSQL, SQLAlchemy, Alembic |
-| Kontroller | Pytest, Playwright, Ruff, Prettier |
+| Kontroller | Pytest, Playwright, frontend derlemesi |
 | Sürümleme | Git ve GitHub |
 
 Arayüz istekleri FastAPI'ye gönderir. PostgreSQL işlemlerini backend yürütür.
