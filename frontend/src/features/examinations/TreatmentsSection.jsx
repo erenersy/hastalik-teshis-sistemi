@@ -1,6 +1,7 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Alert } from "../../components/common/Alert";
 import { treatmentService } from "../../services/treatmentService";
+import { TreatmentMedications } from "./TreatmentMedications";
 
 export function TreatmentsSection({ patientId, examinationId, onDirtyChange }) {
   const [treatments, setTreatments] = useState(null);
@@ -12,14 +13,30 @@ export function TreatmentsSection({ patientId, examinationId, onDirtyChange }) {
   const [error, setError] = useState("");
   const [fieldError, setFieldError] = useState("");
   const [notice, setNotice] = useState("");
+  const [dirtyMedicationForms, setDirtyMedicationForms] = useState(
+    () => new Set(),
+  );
   const descriptionInput = useRef(null);
 
   const dirty = draft !== (editing?.description ?? "");
+  const hasUnsavedChanges = dirty || dirtyMedicationForms.size > 0;
+
+  const reportMedicationDirty = useCallback((treatmentId, changed) => {
+    setDirtyMedicationForms((previous) => {
+      if (previous.has(treatmentId) === changed) return previous;
+
+      const next = new Set(previous);
+      if (changed) next.add(treatmentId);
+      else next.delete(treatmentId);
+
+      return next;
+    });
+  }, []);
 
   useEffect(() => {
-    onDirtyChange(dirty);
+    onDirtyChange(hasUnsavedChanges);
     return () => onDirtyChange(false);
-  }, [dirty, onDirtyChange]);
+  }, [hasUnsavedChanges, onDirtyChange]);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -53,8 +70,8 @@ export function TreatmentsSection({ patientId, examinationId, onDirtyChange }) {
   async function save(event) {
     event.preventDefault();
     if (saving || !dirty) return;
-    const description = draft.trim();
 
+    const description = draft.trim();
     if (!description) {
       setFieldError("Tedavi açıklaması boş bırakılamaz.");
       return;
@@ -124,6 +141,7 @@ export function TreatmentsSection({ patientId, examinationId, onDirtyChange }) {
             <article className="card" key={treatment.id}>
               <h3>Tedavi #{treatment.id}</h3>
               <p className="clinical-text">{treatment.description}</p>
+
               <button
                 className="button"
                 type="button"
@@ -132,6 +150,13 @@ export function TreatmentsSection({ patientId, examinationId, onDirtyChange }) {
               >
                 Tedaviyi düzenle
               </button>
+
+              <TreatmentMedications
+                patientId={patientId}
+                examinationId={examinationId}
+                treatmentId={treatment.id}
+                onDirtyChange={reportMedicationDirty}
+              />
             </article>
           ))}
 

@@ -4,7 +4,7 @@ from fastapi.responses import JSONResponse
 from sqlalchemy import text
 from sqlalchemy.exc import SQLAlchemyError
 from starlette.exceptions import HTTPException
-from app.api import auth, diagnoses, evaluations, examinations, patients, symptoms, treatments
+from app.api import auth, diagnoses, evaluations, examinations, medications, patients, symptoms, treatments
 from app.core.database import engine
 
 
@@ -15,6 +15,7 @@ app.include_router(examinations.router, prefix="/api")
 app.include_router(symptoms.router, prefix="/api")
 app.include_router(evaluations.router, prefix="/api")
 app.include_router(diagnoses.router, prefix="/api")
+treatments.router.include_router(medications.router)
 app.include_router(treatments.router, prefix="/api")
 
 @app.middleware("http")
