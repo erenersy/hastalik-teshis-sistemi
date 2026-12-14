@@ -6,6 +6,13 @@
 
 Uygulama, doktorun hasta bilgilerini ve her başvuruya ait muayene kayıtlarını yönetmesini sağlar. Doktor seçtiği belirtileri kural tabanlı uzman sistemle değerlendirebilir ve kendi teşhisini, tedaviyi ve ilaç bilgilerini kaydedebilir.
 
+## Canlı uygulama
+
+[Hastalık Teşhis Sistemi'ni aç](https://hastalik-teshis-sistemi.onrender.com)
+
+Uygulama Render üzerinde Docker ile çalışır ve Render PostgreSQL'e bağlanır.
+Demo doktor hesabının kullanıcı adı `demo`'dur. Parola teslimde ayrıca paylaşılır.
+
 ## Tamamlanan özellikler
 
 - Doktor girişi ve çıkışı
